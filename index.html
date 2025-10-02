@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawtar Flafi - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #FFCDB2 0%, #FFB4A2 50%, #E5989B 100%);
+            min-height: 100vh;
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { background: linear-gradient(135deg, #FFCDB2 0%, #FFB4A2 50%, #E5989B 100%); }
+            50% { background: linear-gradient(135deg, #E5989B 0%, #FFCDB2 50%, #FFB4A2 100%); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(181, 130, 140, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            animation: containerFloat 6s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFCDB2, #FFB4A2, #E5989B, #B5828C);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #B5828C, #E5989B);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: titlePulse 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: contactFloat 3s ease-in-out infinite;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0s; }
+        .contact-item:nth-child(2) { animation-delay: 0.5s; }
+        .contact-item:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes contactFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-item::before {
+            content: "✨";
+            font-size: 1.1rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        /* Main Content */
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #B5828C;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #E5989B;
+            position: relative;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: sectionTitleSlide 0.8s ease-out;
+        }
+
+        @keyframes sectionTitleSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title::before {
+            content: '◆';
+            position: absolute;
+            left: -25px;
+            top: 0;
+            color: #E5989B;
+            font-size: 1.2rem;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFB4A2, #E5989B);
+            border-radius: 2px;
+            animation: underlineGrow 1s ease-out 0.3s both;
+        }
+
+        @keyframes underlineGrow {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+
+        /* About Me Section */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #FFCDB2, rgba(255, 205, 178, 0.8));
+            border-radius: 15px;
+            border-left: 5px solid #E5989B;
+            box-shadow: 0 8px 25px rgba(181, 130, 140, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: itemSlideIn 0.6s ease-out;
+        }
+
+        @keyframes itemSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(181, 130, 140, 0.25);
+        }
+
+        .experience-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #B5828C;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .experience-title::before {
+            content: '🌟';
+            margin-right: 10px;
+            animation: starTwinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .experience-organization {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        /* Education Section */
+        .education-item {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #FFB4A2, rgba(255, 180, 162, 0.8));
+            border-radius: 15px;
+            border-left: 5px solid #B5828C;
+            box-shadow: 0 8px 25px rgba(229, 152, 155, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: itemSlideIn 0.6s ease-out;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .education-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(229, 152, 155, 0.25);
+        }
+
+        .education-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .education-period {
+            font-weight: 600;
+            color: #B5828C;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .education-period::before {
+            content: '📚';
+            margin-right: 10px;
+            animation: bookFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes bookFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(5deg); }
+        }
+
+        .education-degree {
+            font-size: 1.2rem;
+            color: #B5828C;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .education-school {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #FFCDB2, rgba(255, 205, 178, 0.9));
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #E5989B;
+            font-size: 1rem;
+            color: #B5828C;
+            box-shadow: 0 5px 15px rgba(229, 152, 155, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: skillPop 0.5s ease-out;
+        }
+
+        @keyframes skillPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .skill-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(229, 152, 155, 0.2);
+            border-left-color: #B5828C;
+        }
+
+        .skill-item:hover::after {
+            transform: translateX(100%);
+        }
+
+        .skill-item::before {
+            content: "💎";
+            font-size: 1.2rem;
+            margin-right: 12px;
+            animation: gemSparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes gemSparkle {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: scale(1.1) rotate(180deg); 
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .contact-item {
+                font-size: 0.9rem;
+            }
+
+            .about-text {
+                font-size: 1rem;
+            }
+
+            .experience-item,
+            .education-item {
+                padding: 15px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                margin: 0;
+            }
+
+            .header {
+                background: #B5828C !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>KAWTAR FLAFI</h1>
+            <div class="contact-info">
+                <div class="contact-item">kawtarflafi04@gmail.com</div>
+                <div class="contact-item">0638379297</div>
+                <div class="contact-item">LinkedIn: kawtar flafi</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- About Me Section -->
+            <section class="section">
+                <h2 class="section-title">About Me</h2>
+                <p class="about-text">
+                    Motivated young student with excellent communication skills, a strong team spirit, and a great willingness to learn. 
+                    I am seeking to gain initial professional experience to develop my practical skills, enrich my background, and contribute 
+                    positively in a dynamic environment.
+                </p>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="section">
+                <h2 class="section-title">Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-title">Scout Leader</div>
+                    <div class="experience-organization">OSAP</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">Active Member</div>
+                    <div class="experience-organization">Association Les Pionniers du Développement Humain – Casablanca & Rabat</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">Head of Communication Unit</div>
+                    <div class="experience-organization">University Club CCBM – Casablanca</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">Head of Planning and Organization Unit</div>
+                    <div class="experience-organization">University Club CEST – Casablanca</div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                
+                <div class="education-item">
+                    <div class="education-period">2022 – 2023</div>
+                    <div class="education-degree">Baccalaureate in Physics-Chemistry (BIOF)</div>
+                    <div class="education-school">Jaafar El Fassi El Fihri High School</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-period">2023 – 2025</div>
+                    <div class="education-degree">Bachelor's Degree in Electronics, Embedded Systems and Telecommunications</div>
+                    <div class="education-school">Faculty of Sciences, Ben M'Sik</div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="section">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">Effective oral and written communication</div>
+                    <div class="skill-item">Team spirit and collaboration</div>
+                    <div class="skill-item">Organization and time management</div>
+                    <div class="skill-item">Proficiency in office tools (Word, Excel, PowerPoint)</div>
+                    <div class="skill-item">Autonomy and adaptability</div>
+                    <div class="skill-item">Analytical and problem-solving skills</div>
+                    <div class="skill-item">Professionalism and sense of responsibility</div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
